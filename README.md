@@ -4,7 +4,7 @@ A web app that calculates installments for an Indonesian mortgage (KPR). It show
 
 The interface is in Bahasa Indonesia. Everything runs in the browser; there is no server.
 
-**Live app:** https://www.jaluwibowo.id/kpr-calc/
+**Live app:** https://kpr.jaluwibowo.id/
 
 ## Features
 
