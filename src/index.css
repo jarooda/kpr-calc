@@ -14,6 +14,7 @@
 @import "./components/ui/segmented-control/segmented-control.css";
 @import "./components/ui/input/input.css";
 @import "./components/ui/anchored-popup/anchored-popup.css";
+@import "./components/ui/toast/toast.css";
 
 /* ============================================================
    JLDS Design System — design tokens & base styles
@@ -387,3 +388,15 @@ body {
 
 /* The field's frame already shows focus; without this the JLDS base style draws a second ring inside it. */
 .jl-input:focus-visible { box-shadow: none; }
+
+/* Larger tap areas for the toast's small buttons, without changing how they look. */
+@media (pointer: coarse) {
+  .jl-toast__close, .jl-toast__action { position: relative; }
+  .jl-toast__close::after { content: ''; position: absolute; inset: -12px; }
+  .jl-toast__action::after { content: ''; position: absolute; inset: -12px; }
+}
+
+/* Equal side margins for the toast on phones. */
+@media (max-width: 600px) {
+  .jl-toaster[data-pos='bottom-right'] { right: var(--space-4); bottom: var(--space-4); }
+}

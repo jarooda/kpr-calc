@@ -11,6 +11,7 @@ import { SegmentEditor } from './components/SegmentEditor';
 import { ShareBar } from './components/ShareBar';
 import { makeLabeler, SummaryCards } from './components/SummaryCards';
 import { Alert } from './components/ui/alert';
+import { Toaster } from './components/ui/toast';
 import { ViewPicker } from './components/ViewPicker';
 import { HINTS } from './hints';
 import { fromHash, isShareHash, loadInitial, save } from './persist';
@@ -140,6 +141,7 @@ export default function App() {
           </>
         )}
       </main>
+      <Toaster />
     </div>
   );
 }
