@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { formatCalendarMonth, formatPercent, formatRupiah, lookupMonth, type Schedule } from '../lib/kpr';
+import { formatCalendarMonth, formatPercent, formatRupiah, lookupMonth, startingMonth, type Schedule } from '../lib/kpr';
 import { NumberInput } from './inputs';
 import type { Labeler } from './SummaryCards';
 import { Button } from './ui/button';
@@ -15,8 +15,14 @@ export function MonthLookup({
   startYm: string;
   onShowInTable: (month: number) => void;
 }) {
-  const [month, setMonth] = useState(12);
   const last = schedule.payoffMonth;
+  const [month, setMonth] = useState(() => startingMonth(startYm, new Date(), last));
+  // Follow the current month when the first installment month changes; other edits keep the month the user typed.
+  const [seenStartYm, setSeenStartYm] = useState(startYm);
+  if (startYm !== seenStartYm) {
+    setSeenStartYm(startYm);
+    setMonth(startingMonth(startYm, new Date(), last));
+  }
   const valid = Number.isInteger(month) && month >= 0 && month <= last;
   const { after, next } = valid ? lookupMonth(schedule, month) : {};
   const cal = (n: number) => {

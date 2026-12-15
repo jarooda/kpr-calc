@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSchedule, formatCalendarMonth, paymentMonthAt, rowsToCsv, toSen, yearlyTotals } from '../../src/lib/kpr';
+import { buildSchedule, formatCalendarMonth, paymentMonthAt, rowsToCsv, startingMonth, toSen, yearlyTotals } from '../../src/lib/kpr';
 import { fixed, floating } from './helpers';
 
 const s = buildSchedule({
@@ -26,6 +26,20 @@ describe('paymentMonthAt', () => {
   it('is undefined without a start month', () => {
     expect(at('', 2026, 12, 15)).toBeUndefined();
     expect(at(undefined, 2026, 12, 15)).toBeUndefined();
+  });
+});
+
+describe('startingMonth', () => {
+  const today = new Date(2026, 11, 15);
+  it('is the current payment month while the loan runs', () => {
+    expect(startingMonth('2023-11', today, 180)).toBe(38);
+  });
+  it('is 1 without a start month or before the first payment', () => {
+    expect(startingMonth('', today, 180)).toBe(1);
+    expect(startingMonth('2027-06', today, 180)).toBe(1);
+  });
+  it('is the last month once the loan is paid off', () => {
+    expect(startingMonth('2005-01', today, 180)).toBe(180);
   });
 });
 

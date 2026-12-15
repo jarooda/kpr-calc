@@ -60,3 +60,11 @@ export function paymentMonthAt(startYm: string | undefined, today: Date): number
   if (!m) return undefined;
   return (today.getFullYear() - Number(m[1])) * 12 + (today.getMonth() + 1 - Number(m[2])) + 1;
 }
+
+/**
+ * Month to show first: the current payment month, kept within 1..`last`.
+ * 1 when there is no start month or the first payment is still ahead; `last` when the loan is already paid off.
+ */
+export function startingMonth(startYm: string | undefined, today: Date, last: number): number {
+  return Math.min(Math.max(paymentMonthAt(startYm, today) ?? 1, 1), last);
+}
