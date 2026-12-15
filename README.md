@@ -61,6 +61,8 @@ The results are estimates. Floating rates are whatever you enter, and banks may 
 
 Inputs stay in your browser's local storage. A shared link contains all the loan numbers, so anyone who has it can read them.
 
+The live site uses Cloudflare Web Analytics, which counts visits without cookies. Loan numbers are not sent.
+
 ## Project structure
 
 ```
