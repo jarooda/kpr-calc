@@ -141,7 +141,31 @@ export default function App() {
           </>
         )}
       </main>
+      <footer className="border-t border-line bg-card">
+        <div className="mx-auto max-w-5xl px-4 py-4 text-sm text-muted">
+          <p>Hasil hitungan adalah estimasi. Angka akhir mengikuti perhitungan bank Anda.</p>
+          <div className="mt-1 flex flex-wrap items-center justify-between gap-x-6">
+            <p>
+              © {new Date().getFullYear()} <FooterLink href="https://www.jaluwibowo.id/">Jalu Wibowo Aji</FooterLink>
+            </p>
+            <p lang="en">
+              <FooterLink href="https://github.com/jarooda/kpr-calc">Source code</FooterLink> under the MIT License
+            </p>
+          </div>
+        </div>
+      </footer>
       <Toaster />
     </div>
+  );
+}
+
+function FooterLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a
+      href={href}
+      className="inline-flex min-h-11 items-center font-medium text-brand underline underline-offset-4 hover:no-underline"
+    >
+      {children}
+    </a>
   );
 }
