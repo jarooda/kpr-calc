@@ -1,0 +1,13 @@
+{
+  "framework": "react",
+  "typescript": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/index.css"
+  },
+  "paths": {
+    "components": "src/components/ui",
+    "utils": "src/lib/utils"
+  },
+  "registry": "https://cdn.jsdelivr.net/gh/jarooda/jlds@v1.4.2/registry"
+}
