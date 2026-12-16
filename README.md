@@ -76,7 +76,7 @@ web/                     The web app
   src/hints.tsx          All tooltip texts
   tests/                 Vitest tests
   PLAN.md                Design decisions and build phases
-android/                 Native Android app (planned, not built yet)
+android/                 Native Android app (Kotlin, Jetpack Compose)
   PLAN.md                Android plan
 ```
 
