@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark from web/public/favicon.svg, inside the icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <group
+        android:translateX="64"
+        android:translateY="64">
+        <group android:rotation="45" android:pivotX="64.03" android:pivotY="40.74">
+            <path android:fillColor="#FFFFFF" android:pathData="M70.79,40.74a6.76,6.76 0 0 1 0,13.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="45" android:pivotX="104.72" android:pivotY="54.26">
+            <path android:fillColor="#FFFFFF" android:pathData="M111.48,54.26a6.76,6.76 0 0 1 0,13.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="45" android:pivotX="64.03" android:pivotY="13.44">
+            <path android:fillColor="#FFFFFF" android:pathData="M70.79,13.44h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="-45" android:pivotX="54.47" android:pivotY="77.54">
+            <path android:fillColor="#FFFFFF" android:pathData="M61.23,77.54h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="45" android:pivotX="36.73" android:pivotY="40.74">
+            <path android:fillColor="#FFFFFF" android:pathData="M43.49,40.74h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="-45" android:pivotX="54.47" android:pivotY="104.85">
+            <path android:fillColor="#FFFFFF" android:pathData="M61.23,104.85h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="-45" android:pivotX="81.64" android:pivotY="104.85">
+            <path android:fillColor="#FFFFFF" android:pathData="M88.4,104.85h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="45" android:pivotX="36.73" android:pivotY="68.05">
+            <path android:fillColor="#FFFFFF" android:pathData="M43.49,68.05h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="45" android:pivotX="9.56" android:pivotY="68.05">
+            <path android:fillColor="#FFFFFF" android:pathData="M16.32,68.05h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="-45" android:pivotX="0" android:pivotY="77.54">
+            <path android:fillColor="#FFFFFF" android:pathData="M6.76,77.54h38.52a6.76,6.76 0 0 1 0,13.52h-38.52a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+        <group android:rotation="-45" android:pivotX="40.79" android:pivotY="36.62">
+            <path android:fillColor="#FFFFFF" android:pathData="M47.55,36.62h19.26a6.76,6.76 0 0 1 0,13.52h-19.26a6.76,6.76 0 0 1 0,-13.52z" />
+        </group>
+    </group>
+</vector>

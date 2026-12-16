@@ -11,7 +11,7 @@ A small, native KPR calculator in Bahasa Indonesia that works offline and needs 
 | Play Store title (max 30) | `Kalkulator KPR Offline` |
 | Launcher name | `Kalkulator KPR` |
 | Short description (max 80) | `Hitung cicilan KPR fixed, floating, berjenjang & take over. Tanpa login.` |
-| App ID (permanent after publishing) | `id.jaluwibowo.kpr` |
+| App ID (permanent after publishing) | `com.jldevstudio.kpr` (developer name JL Dev Studio) |
 | Price | Free, with ads |
 
 **What sets it apart:** tiered rates (_berjenjang_), take over, extra payments, and up to 4 scenarios side by side.
@@ -32,7 +32,6 @@ A small, native KPR calculator in Bahasa Indonesia that works offline and needs 
 - CSV export through the Android share menu
 - Yearly principal and interest chart
 - Native ad after the results (§6)
-- Dark theme
 
 ### Not planned
 
@@ -45,8 +44,10 @@ Accounts, a backend, bank rate listings, loan applications or lead forms. The la
 | Language, UI | Kotlin, Jetpack Compose, Material 3 | Standard native stack |
 | Structure | One activity, one `ViewModel`, one immutable `AppState` | Mirrors `web/src/state.ts` |
 | Calculator | Pure Kotlin module `:kpr`, no Android imports | Tests run without a device |
-| Saved inputs | DataStore, one JSON string | Same JSON format as the web app, so no database and share links can be added later |
-| JSON | kotlinx.serialization | |
+| Saved inputs | SharedPreferences, one JSON string | Same JSON format as the web app, so no database and share links can be added later. Smaller than DataStore |
+| JSON | `org.json`, built into Android | Adds nothing to the download |
+| Theme | Light and dark, following the phone setting | Built in v1; no in-app switch |
+| Same results as the website | `web/tests/fixtures/kpr-golden.json`, made by `web/tests/golden.test.ts` and read by `android/kpr` tests | Any difference to the sen fails the build |
 | Chart | Compose Canvas | No chart library |
 | Ads | Google Mobile Ads SDK and User Messaging Platform (consent) | Used directly, no wrapper |
 | Min / target Android | API 26 / at least API 36 | 26 has `java.time` and `java.util.Base64` built in; Google Play requires a target of 36 for new apps |
@@ -146,7 +147,7 @@ Three tabs, sharing one state. Material 3 in light theme, using the web app's gr
 
 ## 6. Ads
 
-### v1: one adaptive banner
+### v1: one standard banner (320 × 50)
 
 ```
 ┌──────────────────────────┐
@@ -263,7 +264,7 @@ Add a separate GitHub Actions workflow for Android that runs when `android/` or 
 
 | Question | Default |
 |---|---|
-| Is the app ID `id.jaluwibowo.kpr` final? | Yes, unless changed before the first upload |
+| Is the app ID `com.jldevstudio.kpr` final? | Yes, unless changed before the first upload |
 | Where is it available? | Indonesia only at first |
 | Is the Play Console account personal or organization? | Personal, so the 12-tester rule may apply |
 | Is the Android code public under MIT, like the web app? | Yes, with ad IDs and signing details kept out of the repo |
