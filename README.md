@@ -21,11 +21,12 @@ The interface is in Bahasa Indonesia. Everything runs in the browser; there is n
 You need Node.js 22.12 or later (22.x or 24.x).
 
 ```bash
+cd web
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:5173. Run all commands below in `web/`.
 
 | Command | What it does |
 | --- | --- |
@@ -33,14 +34,14 @@ Then open http://localhost:5173.
 | `npm test` | Run the tests once |
 | `npm run test:watch` | Run the tests on every change |
 | `npm run typecheck` | Check types only |
-| `npm run build` | Check types and build to `dist/` |
+| `npm run build` | Check types and build to `web/dist/` |
 | `npm run preview` | Serve the built app locally |
 
 ## Deployment
 
-GitHub Actions ([ci.yml](.github/workflows/ci.yml)) tests and builds every push to `main` and every pull request. Pushes to `main` are then published to GitHub Pages if everything passes.
+GitHub Actions ([ci.yml](.github/workflows/ci.yml)) tests and builds the web app on pushes to `main` and on pull requests, only when something in `web/` or the workflow itself changes. Pushes to `main` are then published to GitHub Pages if everything passes.
 
-`dist/` is a static site with relative paths, so it also works on any other static host or in a subfolder.
+`web/dist/` is a static site with relative paths, so it also works on any other static host or in a subfolder.
 
 ## How it calculates
 
@@ -66,16 +67,19 @@ The live site uses Cloudflare Web Analytics, which counts visits without cookies
 ## Project structure
 
 ```
-src/lib/kpr/         Calculation engine, plain TypeScript without React
-src/components/      App components
-src/components/ui/   JLDS components (generated, see below)
-src/state.ts         App state and how it maps to the engine
-src/persist.ts       Local storage and share links
-src/hints.tsx        All tooltip texts
-tests/               Vitest tests
-PLAN.md              Design decisions and build phases
+web/                     The web app
+  src/lib/kpr/           Calculation engine, plain TypeScript without React
+  src/components/        App components
+  src/components/ui/     JLDS components (generated, see below)
+  src/state.ts           App state and how it maps to the engine
+  src/persist.ts         Local storage and share links
+  src/hints.tsx          All tooltip texts
+  tests/                 Vitest tests
+  PLAN.md                Design decisions and build phases
+android/                 Native Android app (planned, not built yet)
+  PLAN.md                Android plan
 ```
 
-Built with React, TypeScript, Vite, Tailwind CSS, Recharts and the [JLDS](https://jlds.jaluwibowo.id/llms.txt) design system.
+The web app is built with React, TypeScript, Vite, Tailwind CSS, Recharts and the [JLDS](https://jlds.jaluwibowo.id/llms.txt) design system.
 
-Don't edit files in `src/components/ui/`: updating JLDS overwrites them. Put style changes at the end of `src/index.css` instead.
+Don't edit files in `web/src/components/ui/`: updating JLDS overwrites them. Put style changes at the end of `web/src/index.css` instead.
